@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UPG Transit</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <!-- Iconos -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<header class="header">
+
+    <div class="logo">
+        🚌 UPG Transit
+    </div>
+
+    <div class="subtitulo">
+        Sistema Inteligente de Transporte Universitario
+    </div>
+
+</header>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+
+            <i class="fa-solid fa-bus"></i>
+
+            <h1>UPG Transit</h1>
+
+        </div>
+
+        <p>Transporte Universitario Inteligente</p>
+
+    </header>
+
+    <main>
+
+    <!-- ========= MENÚ PRINCIPAL ========= -->
+
+    <div id="menuPrincipal">
+
+        <section class="hero">
+
+            <h2>¿A dónde vas?</h2>
+
+            <p>
+                Selecciona una ruta para consultar la ubicación
+                del transporte universitario en tiempo real.
+            </p>
+
+        </section>
+
+        <section class="routes">
+
+            <button class="route-btn" onclick="seleccionarRuta('Celaya')">
+                <i class="fa-solid fa-location-dot"></i>
+                Celaya
+            </button>
+
+            <button class="route-btn" onclick="seleccionarRuta('Cortazar')">
+                <i class="fa-solid fa-location-dot"></i>
+                Cortazar
+            </button>
+
+            <button class="route-btn" onclick="seleccionarRuta('Villagrán')">
+                <i class="fa-solid fa-location-dot"></i>
+                Villagrán
+            </button>
+
+            <button class="route-btn" onclick="seleccionarRuta('La Milla')">
+                <i class="fa-solid fa-location-dot"></i>
+                La Milla
+            </button>
+
+        </section>
+
+    </div>
+
+    <!-- ========= PANTALLA DE LA RUTA ========= -->
+
+    <div id="pantallaRuta" style="display:none;">
+
+        <button id="btnRegresar">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Regresar
+
+        </button>
+
+        <h2 id="nombreRuta">
+
+            Ruta
+
+        </h2>
+
+        <div class="status">
+
+            <h3>
+
+                🟢 En servicio
+
+            </h3>
+
+           <p>
+
+    Llegada estimada:
+    <strong id="tiempoLlegada">--</strong>
+
+</p>
+
+<p>
+
+    Ubicación:
+    <strong id="ubicacionActual">Sin información</strong>
+
+</p>
+
+<p>
+
+    Última actualización:
+    <strong id="actualizacion">--</strong>
+
+</p>
+
+        </div>
+
+       <div class="contenedor-mapa">
+
+    <div id="mapa"></div>
+
+    <div id="infoRuta" class="info-ruta">
+
+        <h2 id="tituloRuta">🚌 Ruta</h2>
+
+        <p><strong>Estado:</strong> <span id="estadoBus">En camino</span></p>
+
+        <p><strong>Tiempo estimado:</strong> <span id="tiempoBus">--</span></p>
+
+        <p><strong>Ubicación:</strong> <span id="ubicacionBus">--</span></p>
+
+        <p><strong>Velocidad:</strong> <span id="velocidadBus">40 km/h</span></p>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </div>
+
+</main>
+
+    <footer>
+
+        Universidad Politécnica de Guanajuato
+
+    </footer>
+   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+
+    <script src="rutas.js"></script>
+
+    <script src="mapa.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
